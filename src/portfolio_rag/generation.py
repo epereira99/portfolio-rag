@@ -29,4 +29,5 @@ def build_prompt(question: str, chunks: list[dict]) -> tuple[list[dict], list[di
 
 def answer(question: str) -> dict:
     messages, sources = build_prompt(question, retrieve(question))
-    return {"text": llm.chat(messages), "sources": sources}
+    text, _ = llm.chat(messages)
+    return {"text": text, "sources": sources}
