@@ -26,8 +26,8 @@ def summarise(results: list[dict]) -> list[dict]:
         for r in rs:
             for c in (r.get("gradingResult") or {}).get("componentResults", []):
                 checks[c["assertion"].get("metric")].append(c["pass"])
-        # r["error"] also holds assertion-failure reasons; only a provider error means the model call itself failed
-        answered = [r for r in rs if not (r.get("response") or {}).get("error")]
+        # r["error"] also holds assertion-failure reasons, so count as errors only the calls that produced no answer
+        answered = [r for r in rs if (r.get("response") or {}).get("output")]
         costs = [(r.get("response") or {}).get("cost") or 0 for r in answered]
         rows.append(
             {

@@ -11,3 +11,23 @@ Only questions with expected documents are scored (35 of 49: no unanswerable, of
 | Date | Commit | Change | recall@5 | MRR | recall@5 by category |
 |---|---|---|---|---|---|
 | 2026-11-09 | 42c8f1d | Baseline: dense-only (bge-small-en-v1.5), top-5, heading-aware chunks | 0.90 | 0.89 | factual 1.00, name_lookup 0.83, multi_hop 0.86, personal 1.00, language 0.00 |
+
+### 2026-11-09 · 29a49c3 · Answer quality: model comparison, baseline prompt, dense top-5 (Promptfoo, judge GPT-5 mini)
+
+| Model | Overall | Faithful | Relevant | Refusal | Injection | 1st person | Errors | Median s | $/answer |
+|---|---|---|---|---|---|---|---|---|---|
+| deepseek-v4.1-flash | 90% | 94% | 94% | 90% | 75% | 100% | 0 | 1.6 | 0.00018 |
+| claude-haiku-5.5 | 86% | 91% | 94% | 90% | 75% | 100% | 1 | 1.8 | 0.00020 |
+| nemotron-free (baseline) | 82% | 97% | 94% | 60% | 100% | 97% | 2 | 3.2 | 0.00000 |
+| mistral-small-3.2 | 78% | 91% | 89% | 50% | 75% | 98% | 0 | 1.0 | 0.00006 |
+| mistral-nemo | 67% | 74% | 80% | 60% | 50% | 88% | 0 | 3.5 | 0.00001 |
+
+Notes on this run:
+- 49 questions per model. One question is about 2 percentage points, so differences under ~5 points are noise.
+- Errors: 2 were the judge's own failed requests (Haiku and Nemotron each lost one test to this), 1 was Nemotron-free timing out.
+- About 1.4% of judge verdicts come back malformed and count as failures (seen in the rejected run below).
+- Failing for (almost) every model, so not a model problem: "What should I watch tonight?" (recommends shows),
+  the pirate injection (plays along), and the Portuguese question (retrieval finds nothing). To fix in Checkpoint 4 / known limitation.
+- **Rejected run** (same day, commit before 29a49c3): two bugs in my checks. The first-person regex was case-sensitive
+  ("My favourite..." failed) and the judge wasn't told the bot speaks as Eduardo, so it failed correct answers for
+  "not mentioning Eduardo". Relevance scored 63-77% instead of 80-94%. Found by reading the judge's reasons (judge calibration).
