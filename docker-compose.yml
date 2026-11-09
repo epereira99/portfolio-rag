@@ -1,0 +1,8 @@
+# Local dev: just the vector store for now; the API service joins in Checkpoint 5.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.0  # pinned to match qdrant-client 1.20
+    ports:
+      - "6333:6333"  # REST API + web dashboard at http://localhost:6333/dashboard
+    volumes:
+      - ./qdrant_storage:/qdrant/storage  # survives container restarts
