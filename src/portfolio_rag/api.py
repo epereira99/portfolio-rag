@@ -81,7 +81,12 @@ def take_question(ip: str, now: float) -> bool:
 def to_events(text: str, sources: list[dict]) -> list[tuple[str, object]]:
     """Answer text -> one bubble per sentence (citations stripped), then read-more links and images of cited sources."""
     cited = {int(n) for n in CITATION.findall(text)}
-    bubbles = [b for b in (CITATION.sub("", s).strip() for s in SENTENCE_END.split(text.strip())) if b]
+    bubbles: list[str] = []
+    for s in (CITATION.sub("", s).strip() for s in SENTENCE_END.split(text.strip())):
+        if bubbles and not re.search(r"\w", s):  # an emoji or stray punctuation joins the previous bubble
+            bubbles[-1] += f" {s}"
+        elif s:
+            bubbles.append(s)
     used = [s for s in sources if s["n"] in cited]
     links, images, seen = [], [], set()
     for s in used:

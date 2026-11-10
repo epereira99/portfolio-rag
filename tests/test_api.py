@@ -87,3 +87,8 @@ def test_cors_allows_only_the_portfolio_domain(client):
     assert ok.headers.get("access-control-allow-origin") == ORIGIN
     bad = client.options("/chat", headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "POST"})
     assert "access-control-allow-origin" not in bad.headers
+
+
+def test_emoji_after_a_sentence_stays_in_the_same_bubble():
+    events = api.to_events("I only chat in English, so ask me again in English! 😊", [])
+    assert [d["text"] for e, d in events if e == "bubble"] == ["I only chat in English, so ask me again in English! 😊"]
