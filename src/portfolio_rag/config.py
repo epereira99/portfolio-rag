@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     qdrant_url: str = "http://localhost:6333"
     collection: str = "profile"
     embedding_model: str = "BAAI/bge-small-en-v1.5"  # small English model, runs locally via fastembed
+    sparse_model: str = "Qdrant/bm25"  # keyword (BM25) vectors; Qdrant applies the IDF weighting
+    retrieval_mode: str = "hybrid"  # "hybrid" (dense + BM25, RRF fusion) or "dense"; kept switchable for evals
     top_k: int = 5
 
     openrouter_api_key: str = ""

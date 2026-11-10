@@ -2,32 +2,46 @@
 
 from dataclasses import asdict
 
-from fastembed import TextEmbedding
+from fastembed import SparseTextEmbedding, TextEmbedding
 from qdrant_client import QdrantClient, models
 
 from portfolio_rag.chunking import load_corpus
 from portfolio_rag.config import settings
 
-DENSE = "dense"  # named vector, so a sparse BM25 vector can sit beside it in Checkpoint 3
+DENSE = "dense"  # meaning-based vector
+SPARSE = "bm25"  # keyword vector: which words occur, weighted by how rare they are (IDF, computed by Qdrant)
 
 
 def ingest() -> None:
     chunks = load_corpus(settings.corpus_dir)
-    embedder = TextEmbedding(settings.embedding_model)
-    vectors = list(embedder.passage_embed([c.text for c in chunks]))
+    texts = [c.text for c in chunks]
+    dense = list(TextEmbedding(settings.embedding_model).passage_embed(texts))
+    sparse = list(SparseTextEmbedding(settings.sparse_model).passage_embed(texts))
 
     client = QdrantClient(url=settings.qdrant_url)
+    if client.collection_exists(settings.collection):
+        # One-time migration: collections created before Checkpoint 3 have no BM25 vector.
+        if SPARSE not in (client.get_collection(settings.collection).config.params.sparse_vectors or {}):
+            client.delete_collection(settings.collection)
     if not client.collection_exists(settings.collection):
         client.create_collection(
             settings.collection,
-            vectors_config={DENSE: models.VectorParams(size=len(vectors[0]), distance=models.Distance.COSINE)},
+            vectors_config={DENSE: models.VectorParams(size=len(dense[0]), distance=models.Distance.COSINE)},
+            sparse_vectors_config={SPARSE: models.SparseVectorParams(modifier=models.Modifier.IDF)},
         )
 
     client.upsert(
         settings.collection,
         points=[
-            models.PointStruct(id=c.id, vector={DENSE: v.tolist()}, payload={k: x for k, x in asdict(c).items() if k != "id"})
-            for c, v in zip(chunks, vectors)
+            models.PointStruct(
+                id=c.id,
+                vector={
+                    DENSE: d.tolist(),
+                    SPARSE: models.SparseVector(indices=s.indices.tolist(), values=s.values.tolist()),
+                },
+                payload={k: x for k, x in asdict(c).items() if k != "id"},
+            )
+            for c, d, s in zip(chunks, dense, sparse)
         ],
     )
 
