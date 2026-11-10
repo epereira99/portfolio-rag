@@ -55,7 +55,8 @@ Notes on this run:
 ### 2026-11-10 · Checkpoint 3 decisions (retrieval)
 
 - **Kept: hybrid search (dense + BM25, RRF) + subject name removed from the BM25 query + max 2 chunks per document.**
-  recall@5 0.90 → 0.95, MRR 0.89 → 0.92, section hit@5 0.82 → 0.91, name lookups 0.83 → 1.00.
+  recall@5 0.90 → 0.95, section hit@5 0.82 → 0.91, name lookups 0.83 → 1.00, multi-hop 0.86 → 0.90.
+  MRR 0.89 → 0.89–0.92 across runs: no real change (within the RRF tie noise below).
 - **Rejected: naive hybrid** (recall 0.87). "Eduardo" occurs only 5 times in a first-person corpus, mostly in photo
   alt text, so BM25 weighted it above "Jordbruksverket" and pulled snowboarding/football photos into every
   third-person question. Keyword matches also let one document fill the top 5 (multi-hop 0.60).
