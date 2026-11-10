@@ -141,7 +141,7 @@
 - id: m03
   category: multi_hop
   question: "Which competitions have you won?"
-  expected_docs: [projects/jibs-entrepreneurship-challenge, projects/jibs-case-competition]
+  expected_docs: [projects/jibs-entrepreneurship-challenge, projects/jibs-case-competition, personal/football]  # football titles count (Eduardo, 2026-11-10)
   expect: answer
 - id: m04
   category: multi_hop
