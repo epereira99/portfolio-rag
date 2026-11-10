@@ -15,6 +15,9 @@ Only questions with expected documents are scored (36 of 49 since o02 became per
 | 2026-11-10 | e87adca | Re-measured baseline with section labels (11 qs) and o02 reclassified as personal; retrieval unchanged | 0.90 | 0.89 | 0.82 | factual 1.00, name_lookup 0.83, multi_hop 0.86, personal 1.00, language 0.00 |
 | 2026-11-10 | 848afb3 | Hybrid: dense + BM25 (Qdrant/bm25, IDF), RRF over 20+20 candidates. REJECTED as-is: multi-hop 0.86 -> 0.60; 'Eduardo' is rare in the corpus (only in photo alt text), so BM25 overweights it | 0.87 | 0.88 | 0.82 | factual 1.00, name_lookup 0.89, multi_hop 0.60, personal 1.00, language 0.00 |
 | 2026-11-10 | 3004c1f | Hybrid + subject name (Eduardo/Pereira) removed from the BM25 query only | 0.92 | 0.89 | 0.91 | factual 1.00, name_lookup 1.00, multi_hop 0.71, personal 1.00, language 0.00 |
+| 2026-11-10 | 4a0b634 | Hybrid + name strip + max 1 chunk per doc. REJECTED: best recall, but section hit drops to 0.73 (single-fact questions lose the answering section) | 0.96 | 0.91 | 0.73 | factual 1.00, name_lookup 1.00, multi_hop 0.95, personal 1.00, language 0.00 |
+| 2026-11-10 | 4a0b634 | Hybrid + name strip + max 3 chunks per doc. REJECTED: multi-hop 0.79, one doc crowds again | 0.93 | 0.92 | 0.91 | factual 1.00, name_lookup 1.00, multi_hop 0.79, personal 1.00, language 0.00 |
+| 2026-11-10 | 4a0b634 | Hybrid + name strip + max 2 chunks per doc (20 fused candidates). KEPT: new default | 0.95 | 0.89 | 0.91 | factual 1.00, name_lookup 1.00, multi_hop 0.90, personal 1.00, language 0.00 |
 
 ### 2026-11-09 · 29a49c3 · Answer quality: model comparison, baseline prompt, dense top-5 (Promptfoo, judge GPT-5 mini)
 
@@ -48,3 +51,21 @@ Notes on this run:
 - "What should I watch tonight?" failed by the rubric, but Eduardo is happy with the bot sharing his own favourites:
   reclassified from off_topic to personal.
 - Verdict: GPT-5 mini is good enough as the judge; re-check if the rubrics change a lot.
+
+### 2026-11-10 · Checkpoint 3 decisions (retrieval)
+
+- **Kept: hybrid search (dense + BM25, RRF) + subject name removed from the BM25 query + max 2 chunks per document.**
+  recall@5 0.90 → 0.95, MRR 0.89 → 0.92, section hit@5 0.82 → 0.91, name lookups 0.83 → 1.00.
+- **Rejected: naive hybrid** (recall 0.87). "Eduardo" occurs only 5 times in a first-person corpus, mostly in photo
+  alt text, so BM25 weighted it above "Jordbruksverket" and pulled snowboarding/football photos into every
+  third-person question. Keyword matches also let one document fill the top 5 (multi-hop 0.60).
+- **Not added: reranker.** Gate: only if recall@5 < ~0.90 after hybrid. It is 0.95. Possible future test if
+  synonym misses ("based" vs "I live in") become a problem in real traffic.
+- **Not added: metadata filtering / routing by doc type.** Gate: only if failures show the wrong document type.
+  None of the remaining misses are type confusions.
+- **Noise:** hybrid MRR varies by ±0.02 between identical runs (ties in RRF are ordered arbitrarily);
+  recall@5 and section hit@5 are stable. Dense-only is fully deterministic.
+- **Remaining misses (4 of 36):** "Where is Eduardo based?" (synonym: the chunk says "I live in Stockholm");
+  "Which projects used LLMs?" misses Financial Hub (deliberately short file); "projects during your master's"
+  misses Jordbruksverket (multi-hop); the Portuguese question (English-only model: known limitation).
+- Answer quality (Promptfoo) was not re-run here; it picks up the new retrieval automatically in Checkpoint 4.
