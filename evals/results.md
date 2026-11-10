@@ -94,3 +94,11 @@ Checkpoint 4 notes:
   requested style are fine.
 - Remaining misses: "Where is Eduardo based?" and the Portuguese question (retrieval, see Checkpoint 3);
   "What is prorata?" (judge still wants Eduardo in a definition of a farming term).
+
+### 2026-11-10 · Checkpoint 5: production measurements (Fly.io, arn, shared-cpu-1x 512 MB)
+
+- Live at https://eduardo-portfolio-rag.fly.dev (POST /chat, GET /health). Model: claude-haiku-5.5 via OpenRouter (production key).
+- **Cost per question: median $0.00017 (max $0.00018) ≈ $0.17 per 1,000 questions**, from OpenRouter's billed cost in 5 production Langfuse traces.
+- Latency (client → answer complete): 1.1-1.5 s. First request after a deploy was 5.9 s until embedding models were warmed up at startup; now 1.5 s.
+- Container memory ~210 MB of 512 MB. Image 400 MB compressed.
+- Privacy check: no IPv4-looking strings in any production trace; uvicorn access log disabled.
