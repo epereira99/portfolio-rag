@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     top_k: int = 5
     max_per_doc: int = 2  # at most 2 chunks per document in the top k (0 = no cap); chosen by eval in Checkpoint 3
 
+    # API (Checkpoint 5). For local widget dev: CORS_ORIGINS='["http://localhost:3000"]'
+    cors_origins: list[str] = ["https://eduardo-pereira-dev.vercel.app"]
+    questions_per_day: int = 5  # per visitor IP, rolling 24 h
+
     openrouter_api_key: str = ""
     # Chosen in Checkpoint 4: the only candidate meeting every target (see evals/results.md)
     llm_model: str = "anthropic/claude-haiku-5.5"
