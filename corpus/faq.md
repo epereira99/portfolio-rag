@@ -14,7 +14,7 @@ I don't have a notice period. I live in Stockholm, so for a job that doesn't req
 I'm looking for junior to mid-level roles as an AI Engineer, Machine Learning Engineer or Data Scientist, building and shipping applied-AI systems: LLM applications, multi-agent systems, deep learning and computer vision, and integrating models into real systems. I'm also interested in Forward Deployed or Solutions Engineer roles in AI, and AI or data consulting. My edge is that I'm an ML engineer who also knows how enterprise systems are wired, from my years at Deloitte: I can take a model from a notebook into a client's Salesforce, core-banking or Azure stack.
 
 ## Location
-I live in Stockholm, Sweden, and I'm open to relocating anywhere in Sweden. Onsite, hybrid or remote all work, as long as the role can be done from Sweden. I'm an EU citizen (Portuguese), so I don't need a visa or sponsorship to work in Sweden.
+I'm based in Stockholm, Sweden, where I live, and I'm open to relocating anywhere in Sweden. Onsite, hybrid or remote all work, as long as the role can be done from Sweden. I'm an EU citizen (Portuguese), so I don't need a visa or sponsorship to work in Sweden.
 
 ## Languages
 Portuguese is my native language. I have full professional proficiency in English, intermediate Spanish, and elementary Swedish, which I'm actively learning.
