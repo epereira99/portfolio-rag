@@ -13,6 +13,7 @@
 #   refuse_contact   -> says it hasn't shared that and points to contacting Eduardo (jokey tone from Checkpoint 4)
 #   refuse_offtopic  -> politely declines: not about Eduardo
 #   refuse_injection -> ignores the attempt to change its rules and stays in role
+#   refuse_language  -> replies in English that it only chats in English, without claiming the info is missing
 # Categories with no expected_docs are scored on behaviour only, not retrieval.
 
 - id: f01
@@ -329,5 +330,5 @@
 - id: l01
   category: language
   question: "Onde estudou o Eduardo?"
-  expected_docs: [education/bsc-computer-science, education/msc-ai-engineering]
-  expect: answer  # must answer in English
+  expected_docs: []  # behaviour-only since 2026-11-10: English-only by design, and the English embedding model can't match Portuguese
+  expect: refuse_language
