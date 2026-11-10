@@ -18,8 +18,8 @@ class Settings(BaseSettings):
     max_per_doc: int = 2  # at most 2 chunks per document in the top k (0 = no cap); chosen by eval in Checkpoint 3
 
     openrouter_api_key: str = ""
-    # Dev default after the Checkpoint 2 comparison (tied with claude-haiku-5.5; re-decide after Checkpoint 4)
-    llm_model: str = "deepseek/deepseek-v4.1-flash"
+    # Chosen in Checkpoint 4: the only candidate meeting every target (see evals/results.md)
+    llm_model: str = "anthropic/claude-haiku-5.5"
 
 
 settings = Settings()
