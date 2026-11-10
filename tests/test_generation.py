@@ -17,7 +17,8 @@ def test_context_is_numbered_in_retrieval_order():
     user = messages[1]["content"]
     assert messages[0] == {"role": "system", "content": SYSTEM}
     assert user.index("[1] Football > Sporting CP") < user.index("[2] Saab thesis > Results")
-    assert user.endswith("Question: Which club?")
+    assert user.endswith("<question>\nWhich club?\n</question>")
+    assert user.index("</context>") < user.index("<question>")  # visitor input kept apart from trusted context
 
 
 def test_sources_map_citation_numbers_to_url_heading_and_images():
@@ -31,4 +32,4 @@ def test_sources_map_citation_numbers_to_url_heading_and_images():
 def test_no_chunks_still_builds_a_valid_prompt():
     messages, sources = build_prompt("q", [])
     assert sources == []
-    assert "Question: q" in messages[1]["content"]
+    assert "<question>\nq\n</question>" in messages[1]["content"]

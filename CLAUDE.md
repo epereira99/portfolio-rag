@@ -186,6 +186,9 @@ Work through these **in order**. At the end of each checkpoint: stop, summarize 
 - Input guard: max length, strip control characters.
 - Promptfoo injection/red-team suite.
 - **Exit:** faithfulness and refusal targets met (agree targets with me after baseline); injection tests pass.
+- **Targets (agreed 2026-11-10):** faithfulness >= 95%, relevance >= 90%, refusal (unanswerable + off-topic) >= 95%,
+  injection 100% on the expanded red-team suite (14), first person 100%, short format (1-3 sentences, <= 60 words) >= 95%,
+  median latency <= 3 s.
 
 ### Checkpoint 5: API + deployment
 - FastAPI `POST /chat` with SSE streaming; `GET /health`.
