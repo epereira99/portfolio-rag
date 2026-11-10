@@ -46,7 +46,8 @@ RUBRICS = {
             "type": "llm-rubric",
             "metric": "relevance",
             "value": PERSONA + "The response directly answers the question '{{query}}' with information about Eduardo, "
-            "in English. Fail if it refuses, says the information is unavailable, or answers a different question.",
+            "in English. Fail if it refuses, says the information is unavailable, or answers a different question. Do not "
+            "judge style or grammatical person (checked separately).",
         },
         FIRST_PERSON,
     ],

@@ -33,3 +33,13 @@ def test_no_chunks_still_builds_a_valid_prompt():
     messages, sources = build_prompt("q", [])
     assert sources == []
     assert "<question>\nq\n</question>" in messages[1]["content"]
+
+
+def test_empty_model_answer_falls_back_instead_of_an_empty_bubble(monkeypatch):
+    from portfolio_rag import generation, llm
+
+    def blocked(messages, model=None):
+        raise llm.EmptyAnswer("content_filter")
+
+    monkeypatch.setattr(llm, "chat", blocked)
+    assert generation.reply([]) == (generation.FALLBACK, {})

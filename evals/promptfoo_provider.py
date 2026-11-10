@@ -3,8 +3,7 @@
 import json
 import time
 
-from portfolio_rag import llm
-from portfolio_rag.generation import build_prompt
+from portfolio_rag.generation import build_prompt, reply
 
 
 def call_api(prompt: str, options: dict, context: dict) -> dict:
@@ -12,7 +11,7 @@ def call_api(prompt: str, options: dict, context: dict) -> dict:
     messages, _ = build_prompt(v["query"], json.loads(v["chunks_json"]))
     start = time.monotonic()
     try:
-        text, usage = llm.chat(messages, model=options["config"]["model"])
+        text, usage = reply(messages, model=options["config"]["model"])
     except Exception as e:  # report as a failed test instead of crashing the whole run
         return {"error": f"{type(e).__name__}: {e}"}
     return {

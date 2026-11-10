@@ -7,6 +7,10 @@ from portfolio_rag.config import settings
 URL = "https://openrouter.ai/api/v1/chat/completions"
 
 
+class EmptyAnswer(RuntimeError):
+    """The model returned no text, e.g. blocked by the provider's content filter."""
+
+
 def chat(messages: list[dict], max_tokens: int = 1000, model: str | None = None) -> tuple[str, dict]:
     """Return (answer text, usage incl. tokens and cost in USD). max_tokens leaves room for reasoning models."""
     if not settings.openrouter_api_key:
@@ -22,5 +26,5 @@ def chat(messages: list[dict], max_tokens: int = 1000, model: str | None = None)
     body = response.json()
     choice = body["choices"][0]
     if not choice["message"].get("content"):
-        raise RuntimeError(f"{model} returned no answer (finish_reason={choice.get('finish_reason')})")
+        raise EmptyAnswer(f"{model} returned no answer (finish_reason={choice.get('finish_reason')})")
     return choice["message"]["content"], body.get("usage", {})
