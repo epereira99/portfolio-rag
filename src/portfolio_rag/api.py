@@ -83,9 +83,11 @@ def to_events(text: str, sources: list[dict]) -> list[tuple[str, object]]:
     cited = {int(n) for n in CITATION.findall(text)}
     bubbles: list[str] = []
     for s in (CITATION.sub("", s).strip() for s in SENTENCE_END.split(text.strip())):
+        if not s:
+            continue  # e.g. a citation marker left alone after the last sentence
         if bubbles and not re.search(r"\w", s):  # an emoji or stray punctuation joins the previous bubble
             bubbles[-1] += f" {s}"
-        elif s:
+        else:
             bubbles.append(s)
     used = [s for s in sources if s["n"] in cited]
     links, images, seen = [], [], set()
