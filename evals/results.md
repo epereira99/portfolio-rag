@@ -20,6 +20,7 @@ Only questions with expected documents are scored (36 of 49 since o02 became per
 | 2026-11-10 | 4a0b634 | Hybrid + name strip + max 2 chunks per doc (20 fused candidates). KEPT: new default | 0.95 | 0.89 | 0.91 | factual 1.00, name_lookup 1.00, multi_hop 0.90, personal 1.00, language 0.00 |
 | 2026-11-10 | c79c181 | Corpus: 'I'm based in Stockholm' + topic photos moved to main sections. Held-out: location 5/5 (was 4/5), answers with a photo 5/5 (was 3/5). Trade-off: m03 'competitions won' now ranks the football title above JIBS EC | 0.94 | 0.92 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.83, personal 1.00, language 0.00 |
 | 2026-11-10 | 9d30787 | l01 (Portuguese) moved from retrieval to behaviour test (refuse_language). Score rises because a structural 0 left the test set, not because retrieval changed | 0.97 | 0.95 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.83, personal 1.00 |
+| 2026-11-10 | ec2fc28 | My role sections rewritten to lead with the main contribution (facts unchanged); + t01 'What did you do for your thesis?' from a real trace. MRR 0.95 -> 0.97; m07 now gets another valid Azure source | 0.96 | 0.97 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.79, personal 1.00 |
 
 ### 2026-11-09 · 29a49c3 · Answer quality: model comparison, baseline prompt, dense top-5 (Promptfoo, judge GPT-5 mini)
 

@@ -131,6 +131,7 @@
   category: multi_hop
   question: "Which of Eduardo's projects used computer vision?"
   expected_docs: [projects/unet-segmentation, education/msc-ai-engineering]
+  expected_sections: ["MSc AI Engineering, Jönköping University > Course projects > Clothing image classification for SLOWFASHION (2025)", "MSc AI Engineering, Jönköping University > Course projects > SLOWFASHION results"]  # the MSc doc must be found through SLOWFASHION, not another section
   expect: answer
 - id: m02
   category: multi_hop
@@ -176,6 +177,7 @@
   category: personal
   question: "What football team does Eduardo support?"
   expected_docs: [personal/football]
+  expected_sections: ["Football > Sporting CP"]
   expect: answer
 - id: p02
   category: personal

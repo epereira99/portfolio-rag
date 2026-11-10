@@ -8,7 +8,7 @@ date: 2026-11-09
 # Football
 
 ## Sporting CP
-I'm a huge Sporting CP fan, and have been since I was a kid, like my dad, my grandma and my grandfather. I don't miss a game. In 2021, Sporting claimed back the Portuguese league title after a 19-year hiatus. You might know Sporting as Cristiano Ronaldo's and Luís Figo's first club, or more recently as Viktor Gyökeres's team before his transfer to Arsenal.
+Sporting CP is the football club I support. I'm a huge Sporting CP fan, and have been since I was a kid, like my dad, my grandma and my grandfather. I don't miss a game. In 2021, Sporting claimed back the Portuguese league title after a 19-year hiatus. You might know Sporting as Cristiano Ronaldo's and Luís Figo's first club, or more recently as Viktor Gyökeres's team before his transfer to Arsenal.
 
 ![Eduardo at about three years old sitting on his dad's lap outdoors, both wearing green-and-white Sporting CP scarves](/personal/football-sporting-with-dad.webp "Me and my dad, Sporting fans from the start")
 
