@@ -1,4 +1,5 @@
-# Local dev: just the vector store for now; the API service joins in Checkpoint 5.
+# Fully local dev: API + vector store. `docker compose up`, then ingest into it once:
+#   QDRANT_URL=http://localhost:6333 QDRANT_API_KEY= uv run python -m portfolio_rag.ingest
 services:
   qdrant:
     image: qdrant/qdrant:v1.20.0  # pinned to match qdrant-client 1.20
@@ -6,3 +7,15 @@ services:
       - "6333:6333"  # REST API + web dashboard at http://localhost:6333/dashboard
     volumes:
       - ./qdrant_storage:/qdrant/storage  # survives container restarts
+
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file: .env  # OPENROUTER_API_KEY etc.
+    environment:
+      QDRANT_URL: http://qdrant:6333  # the local container, not Qdrant Cloud
+      QDRANT_API_KEY: ""
+      CORS_ORIGINS: '["http://localhost:3000"]'  # the portfolio site's Next.js dev server
+    depends_on:
+      - qdrant

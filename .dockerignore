@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+.git/
+qdrant_storage/
+**/__pycache__/
+.pytest_cache/
+evals/
+tests/
+corpus/
+*.md
