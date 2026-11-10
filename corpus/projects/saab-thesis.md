@@ -14,7 +14,7 @@ My master thesis, with Saab Training and Simulation, asked whether full-body sho
 Saab is exploring motion capture to measure shooting performance and give feedback during training, and wanted to investigate how many sensors are needed to accurately track meaningful data. The thesis question: can full-body shooting kinematics predict burst-fire performance, and how few motion-capture sensors can you keep while still predicting it well?
 
 ## My role
-I was a Master Thesis Researcher in AI Engineering at Saab Training and Simulation in Huskvarna, January to June 2026. It was a two-person thesis with a thesis partner, and the data collection was shared with a second thesis. We co-designed and ran the data collection together.
+In my master thesis at Saab Training and Simulation (Huskvarna, January to June 2026), I built an AI-driven framework that combines full-body motion-capture data with the virtual-shooting simulator's output, trained neural networks to predict shooting performance, and used feature-importance and ablation analyses to find the smallest set of motion-capture sensors that keeps the predictions accurate. It was a two-person thesis: my thesis partner and I also co-designed and ran our own data collection, shared with a second thesis.
 
 ## Approach & tech
 ### Data collection

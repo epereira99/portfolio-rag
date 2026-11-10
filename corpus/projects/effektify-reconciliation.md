@@ -14,7 +14,7 @@ At Effektify, I built three scheduled AI agents and a Python Slack bot that keep
 Effektify's sales team celebrates every closed deal in a Slack channel, informally and in Swedish ("avtal påskrivet", "5 000 kr/mån × 3 mån"), but often never logged it in HubSpot, the CRM. So HubSpot, and every revenue figure built on it, was missing deals.
 
 ## My role
-I built the deal reconciliation system during my Growth & AI internship at Effektify in Stockholm, August to October 2026.
+At Effektify I built the deal reconciliation system end to end: three scheduled AI agents that extract signed deals from the sales team's Swedish Slack posts, reconcile them with HubSpot, and remind reps about missing or wrong deals, plus Annoying Steve, the Python Slack bot that is the only part holding the Slack and HubSpot tokens. I built it during my Growth & AI internship in Stockholm, August to October 2026.
 
 ## Approach & tech
 ### The three agents

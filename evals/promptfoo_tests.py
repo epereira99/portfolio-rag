@@ -111,7 +111,10 @@ def generate(config=None) -> list[dict]:
                     "context": "\n\n".join(f"[{n}] {c['text']}" for n, c in enumerate(chunks, 1)),
                     "chunks_json": json.dumps(chunks, ensure_ascii=False),
                 },
-                "assert": [*RUBRICS[q["expect"]], SHORT],
+                "assert": [*RUBRICS[q["expect"]], SHORT, *([{
+                    "type": "javascript", "metric": "key_points",
+                    "value": f"{json.dumps([w.lower() for w in q['must_mention_any']])}.some(w => output.toLowerCase().includes(w))",
+                }] if q.get("must_mention_any") else [])],
                 "metadata": {"id": q["id"], "category": q["category"], "expect": q["expect"]},
             }
         )

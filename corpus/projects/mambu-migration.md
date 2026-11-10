@@ -14,7 +14,7 @@ At Deloitte, I built a Python tool that clones the configuration of one Mambu co
 On a Deloitte core-banking project for Western Union built on Mambu, every new environment had to be configured by hand. Copying the configuration from one Mambu environment to another was slow, repetitive and easy to get wrong.
 
 ## My role
-I was a Tech Analyst in Cloud & DevOps at Deloitte in Porto (March 2022 to August 2023). I was asked to automate the Mambu environment setup, and I built the migration tool on my own.
+I built the Mambu migration tool on my own: a Python tool that clones the configuration of one Mambu core-banking environment into another through the Mambu REST API, later hosted on AWS Lambda. I was asked to automate the Mambu environment setup on a Western Union project while I was a Tech Analyst in Cloud & DevOps at Deloitte in Porto (March 2022 to August 2023).
 
 ## Approach & tech
 The Mambu migration tool is a Python script that takes two Mambu environments and, through the Mambu REST API, clones the configuration of the first into the second. It was later hosted as an AWS Lambda function, so a migration ran on demand instead of by hand.

@@ -5,6 +5,8 @@
 # expected_docs: the corpus doc_id(s) that contain the answer (path under corpus/, no .md).
 #   Retrieval metrics: recall@5 = share of expected docs found in the top 5 chunks;
 #   MRR = 1 / rank of the first chunk from an expected doc (0 if none in the top 5).
+# must_mention_any (optional): the answer must contain at least one of these (case-insensitive): checks it
+#   names the important part of the work, not a side detail. Free, deterministic.
 # expected_sections (optional): the exact heading path(s) of the chunk(s) holding the answer. Scored as section hit@5
 #   (any of them in the top 5). Added 2026-11-10: document-level recall counted "Where is Eduardo based?" as a hit
 #   because FAQ > How to contact me was retrieved, while the answer lives in FAQ > Location.
@@ -160,6 +162,15 @@
   question: "Which cloud platforms has Eduardo worked with?"
   expected_docs: [experience/deloitte, projects/mambu-migration, projects/azure-ml-integrations]
   expect: answer  # AWS and Azure
+
+# From a real trace (2026-11-10): the answer led with data collection, a minor part of the thesis.
+- id: t01
+  category: factual
+  question: "What did you do for your thesis?"
+  expected_docs: [projects/saab-thesis]
+  expected_sections: ["AI Driven Sensor Optimization For Marksman Posture Analysis (Master thesis) > My role", "AI Driven Sensor Optimization For Marksman Posture Analysis (Master thesis) > Summary", "AI Driven Sensor Optimization For Marksman Posture Analysis (Master thesis) > Approach & tech > Modelling and analysis"]
+  must_mention_any: ["neural network", "sensor", "feature-importance", "feature importance", "ablation"]
+  expect: answer
 
 - id: p01
   category: personal
