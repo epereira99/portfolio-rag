@@ -8,7 +8,7 @@ choice in it was kept or rejected based on a measured evaluation, not on what is
 
 | | |
 |---|---|
-| Retrieval (hybrid dense + BM25) | **recall@5 0.95**, section hit@5 **1.00**, MRR **0.95** on a 60-question golden set |
+| Retrieval (hybrid dense + BM25) | **recall@5 0.97**, section hit@5 **1.00**, MRR **0.94** on a 60-question golden set |
 | Answer quality (LLM judge, calibrated against my own grading) | **93–97%** of checks passed across two identical runs; faithfulness 97–100%, refusals 89–100%, prompt-injection suite 93–100% (14 attacks) |
 | Cost and speed in production | **$0.00017 per question** (≈ $0.17 per 1,000), **1.1–1.5 s** per answer |
 | Stack | Python 3.12 · FastAPI · Qdrant · fastembed · Claude Haiku 5.5 via OpenRouter · Promptfoo · Langfuse · Docker · Fly.io |
@@ -97,6 +97,7 @@ run: [`evals/results.md`](evals/results.md).
 | + at most 3 chunks per document | 0.93 | 0.91 | 0.79 | rejected: one document crowds the top 5 again |
 | **+ at most 2 chunks per document** | **0.95** | **0.91** | **0.90** | **kept** |
 | + corpus wording fixes from real traces | 0.95 | 1.00 | 0.79 | kept (see below) |
+| + football titles counted as "competitions won" (a fix to the test, not retrieval) | 0.97 | 1.00 | 0.86 | |
 
 ### Model choice
 

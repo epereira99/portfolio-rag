@@ -22,6 +22,7 @@ Only questions with expected documents are scored (36 of 49 since o02 became per
 | 2026-11-10 | 9d30787 | l01 (Portuguese) moved from retrieval to behaviour test (refuse_language). Score rises because a structural 0 left the test set, not because retrieval changed | 0.97 | 0.95 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.83, personal 1.00 |
 | 2026-11-10 | ec2fc28 | My role sections rewritten to lead with the main contribution (facts unchanged); + t01 'What did you do for your thesis?' from a real trace. MRR 0.95 -> 0.97; m07 now gets another valid Azure source | 0.96 | 0.97 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.79, personal 1.00 |
 | 2026-11-10 | 9d6591f | Section labels added to p01 (Sporting CP) and m01 (SLOWFASHION): exposed 2 misses hidden by doc-level recall (section hit 0.86); fixed by wording ('the football club I support', 'a computer-vision project') | 0.96 | 0.95 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.79, personal 1.00 |
+| 2026-11-10 | a13b45a | Football titles named precisely (A.F. Braga second division) and counted for m03 'competitions won' (Eduardo's call). Test change: m03 is no longer a miss | 0.96 | 0.95 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.81, personal 1.00 |
 
 ### 2026-11-09 · 29a49c3 · Answer quality: model comparison, baseline prompt, dense top-5 (Promptfoo, judge GPT-5 mini)
 
