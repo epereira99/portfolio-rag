@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     sparse_model: str = "Qdrant/bm25"  # keyword (BM25) vectors; Qdrant applies the IDF weighting
     retrieval_mode: str = "hybrid"  # "hybrid" (dense + BM25, RRF fusion) or "dense"; kept switchable for evals
     top_k: int = 5
+    max_per_doc: int = 2  # at most 2 chunks per document in the top k (0 = no cap); chosen by eval in Checkpoint 3
 
     openrouter_api_key: str = ""
     # Dev default after the Checkpoint 2 comparison (tied with claude-haiku-5.5; re-decide after Checkpoint 4)

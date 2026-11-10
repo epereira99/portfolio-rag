@@ -30,6 +30,19 @@ def _client() -> QdrantClient:
     return QdrantClient(url=settings.qdrant_url)
 
 
+def cap_per_doc(hits: list, k: int, cap: int) -> list:
+    """Best k hits with at most `cap` from any one document, so one long file can't fill every slot."""
+    picked, per_doc = [], {}
+    for h in hits:
+        doc = h.payload["doc_id"]
+        if per_doc.get(doc, 0) < cap:
+            picked.append(h)
+            per_doc[doc] = per_doc.get(doc, 0) + 1
+        if len(picked) == k:
+            break
+    return picked
+
+
 def retrieve(question: str, k: int = settings.top_k, mode: str | None = None) -> list[dict]:
     """Return the top-k chunk payloads, each with its score (similarity for dense, RRF score for hybrid)."""
     mode = mode or settings.retrieval_mode
@@ -51,8 +64,10 @@ def retrieve(question: str, k: int = settings.top_k, mode: str | None = None) ->
             ],
             # RRF ranks by position in each list, so the two searches' incomparable scores never get mixed
             query=models.FusionQuery(fusion=models.Fusion.RRF),
-            limit=k,
+            limit=CANDIDATES if settings.max_per_doc else k,
         ).points
+        if settings.max_per_doc:
+            hits = cap_per_doc(hits, k, settings.max_per_doc)
     else:
         raise ValueError(f"unknown retrieval_mode {mode!r}")
     return [{**h.payload, "score": h.score} for h in hits]
