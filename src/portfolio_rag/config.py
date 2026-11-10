@@ -10,6 +10,7 @@ class Settings(BaseSettings):
 
     corpus_dir: Path = Path("corpus")
     qdrant_url: str = "http://localhost:6333"
+    qdrant_api_key: str | None = None  # set for Qdrant Cloud; local Docker needs none
     collection: str = "profile"
     embedding_model: str = "BAAI/bge-small-en-v1.5"  # small English model, runs locally via fastembed
     sparse_model: str = "Qdrant/bm25"  # keyword (BM25) vectors; Qdrant applies the IDF weighting

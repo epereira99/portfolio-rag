@@ -27,7 +27,7 @@ def _sparse() -> SparseTextEmbedding:
 
 @cache
 def _client() -> QdrantClient:
-    return QdrantClient(url=settings.qdrant_url)
+    return QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key)
 
 
 def cap_per_doc(hits: list, k: int, cap: int) -> list:

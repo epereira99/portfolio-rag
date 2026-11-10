@@ -18,7 +18,7 @@ def ingest() -> None:
     dense = list(TextEmbedding(settings.embedding_model).passage_embed(texts))
     sparse = list(SparseTextEmbedding(settings.sparse_model).passage_embed(texts))
 
-    client = QdrantClient(url=settings.qdrant_url)
+    client = QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key)
     if client.collection_exists(settings.collection):
         # One-time migration: collections created before Checkpoint 3 have no BM25 vector.
         if SPARSE not in (client.get_collection(settings.collection).config.params.sparse_vectors or {}):
