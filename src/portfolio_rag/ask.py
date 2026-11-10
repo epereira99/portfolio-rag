@@ -4,6 +4,7 @@ import re
 import sys
 
 from portfolio_rag.generation import answer
+from portfolio_rag.tracing import langfuse
 
 
 def main() -> None:
@@ -22,6 +23,7 @@ def main() -> None:
         for img in s["images"]:
             print(f"      image: {img['src']}")
     print("\n* = cited in the answer")
+    langfuse.flush()  # short-lived process: send the trace before exiting
 
 
 if __name__ == "__main__":

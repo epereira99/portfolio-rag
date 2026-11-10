@@ -25,7 +25,7 @@ def events(response) -> list[tuple[str, object]]:
 @pytest.fixture
 def client(monkeypatch):
     api._asked.clear()
-    monkeypatch.setattr(api, "answer", lambda q: {"text": "I did a thesis with Saab [1]. I love Sporting! [2]", "sources": SOURCES})
+    monkeypatch.setattr(api, "answer", lambda q, **kw: {"text": "I did a thesis with Saab [1]. I love Sporting! [2]", "sources": SOURCES})
     return TestClient(api.app)
 
 
@@ -48,7 +48,7 @@ def test_chat_streams_one_bubble_per_sentence_then_cited_links_and_images(client
 def test_sixth_question_gets_the_fixed_contact_reply_without_calling_the_llm(client, monkeypatch):
     for _ in range(api.settings.questions_per_day):
         client.post("/chat", json={"question": "q"})
-    monkeypatch.setattr(api, "answer", lambda q: pytest.fail("LLM must not be called over the limit"))
+    monkeypatch.setattr(api, "answer", lambda q, **kw: pytest.fail("LLM must not be called over the limit"))
     bubbles = [d["text"] for e, d in events(client.post("/chat", json={"question": "q"})) if e == "bubble"]
     assert "Five questions in" in bubbles[0]
     assert any("eduardoluisvp99@gmail.com" in b for b in bubbles)
@@ -68,7 +68,7 @@ def test_invalid_input_is_rejected_and_does_not_use_a_question(client):
 
 
 def test_llm_failure_gives_a_friendly_reply_and_refunds_the_question(client, monkeypatch):
-    def boom(q):
+    def boom(q, **kw):
         raise RuntimeError("provider down")
 
     monkeypatch.setattr(api, "answer", boom)

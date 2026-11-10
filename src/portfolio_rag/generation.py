@@ -1,8 +1,12 @@
 """Build the prompt from retrieved chunks and generate a cited answer."""
 
+from langfuse import propagate_attributes
+
 from portfolio_rag import llm
+from portfolio_rag.config import settings
 from portfolio_rag.guards import clean_question
 from portfolio_rag.retrieval import retrieve
+from portfolio_rag.tracing import langfuse
 
 # Shown when the model returns nothing (e.g. a content filter), so the visitor never sees an empty bubble.
 FALLBACK = "Hmm, I can't help with that one. Ask me about my work, projects or interests instead!"
@@ -56,8 +60,22 @@ def reply(messages: list[dict], model: str | None = None) -> tuple[str, dict]:
         return FALLBACK, {}
 
 
-def answer(question: str) -> dict:
+def answer(question: str, session_id: str | None = None) -> dict:
+    """Answer one visitor question; traced in Langfuse as one "chat-response" trace."""
     question = clean_question(question)  # raises ValueError for empty/too-long input
-    messages, sources = build_prompt(question, retrieve(question))
-    text, _ = reply(messages)
+    with (
+        langfuse.start_as_current_observation(as_type="span", name="answer-question", input={"question": question}) as root,
+        propagate_attributes(
+            trace_name="chat-response",
+            session_id=session_id,  # random per page visit, sent by the browser; groups one visitor's questions
+            metadata={"retrieval_mode": settings.retrieval_mode, "top_k": str(settings.top_k),
+                      "max_per_doc": str(settings.max_per_doc)},
+        ),
+    ):
+        with langfuse.start_as_current_observation(as_type="retriever", name="retrieve-chunks", input={"query": question}) as r:
+            chunks = retrieve(question)
+            r.update(output=[{"doc_id": c["doc_id"], "section": c["heading_path"], "score": round(c["score"], 4)} for c in chunks])
+        messages, sources = build_prompt(question, chunks)
+        text, _ = reply(messages)
+        root.update(output=text)
     return {"text": text, "sources": sources}

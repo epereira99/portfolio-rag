@@ -8,6 +8,7 @@ import logging
 import re
 import time
 from collections import defaultdict, deque
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,6 +18,7 @@ from pydantic import BaseModel, Field
 from portfolio_rag.config import settings
 from portfolio_rag.generation import CONTACT, answer
 from portfolio_rag.guards import MAX_CHARS, clean_question
+from portfolio_rag.tracing import langfuse
 
 log = logging.getLogger(__name__)
 
@@ -27,7 +29,13 @@ ERROR_REPLY = "Oops, my brain just lagged. Give me a moment and try again!"
 CITATION = re.compile(r"\s*\[(\d+)\]")
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
-app = FastAPI(title="Portfolio RAG")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    langfuse.shutdown()  # send buffered traces before the machine stops
+
+
+app = FastAPI(title="Portfolio RAG", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type"]
 )
@@ -39,6 +47,7 @@ _asked: dict[str, deque] = defaultdict(deque)
 
 class ChatRequest(BaseModel):
     question: str = Field(max_length=MAX_CHARS)
+    session_id: str | None = Field(default=None, max_length=64)  # random per page visit, no cookies
 
 
 @app.middleware("http")
@@ -103,7 +112,7 @@ def chat(body: ChatRequest, request: Request) -> StreamingResponse:
         events = to_events(LIMIT_REPLY, [])
     else:
         try:
-            result = answer(question)
+            result = answer(question, session_id=body.session_id)
             events = to_events(result["text"], result["sources"])
         except Exception:
             log.exception("answer failed")

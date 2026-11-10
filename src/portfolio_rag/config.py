@@ -22,6 +22,13 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["https://eduardo-pereira-dev.vercel.app"]
     questions_per_day: int = 5  # per visitor IP, rolling 24 h
 
+    # Tracing (Langfuse). ENVIRONMENT keeps laptop/eval traces apart from real visitors ("production" on Fly).
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_base_url: str = "https://cloud.langfuse.com"  # EU region
+    tracing_enabled: bool = True
+    environment: str = "development"
+
     openrouter_api_key: str = ""
     # Chosen in Checkpoint 4: the only candidate meeting every target (see evals/results.md)
     llm_model: str = "anthropic/claude-haiku-5.5"
