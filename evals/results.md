@@ -13,6 +13,7 @@ Only questions with expected documents are scored (36 of 49 since o02 became per
 |---|---|---|---|---|---|---|
 | 2026-11-09 | 42c8f1d | Baseline: dense-only (bge-small-en-v1.5), top-5, heading-aware chunks | 0.90 | 0.89 | – | factual 1.00, name_lookup 0.83, multi_hop 0.86, personal 1.00, language 0.00 |
 | 2026-11-10 | e87adca | Re-measured baseline with section labels (11 qs) and o02 reclassified as personal; retrieval unchanged | 0.90 | 0.89 | 0.82 | factual 1.00, name_lookup 0.83, multi_hop 0.86, personal 1.00, language 0.00 |
+| 2026-11-10 | 848afb3 | Hybrid: dense + BM25 (Qdrant/bm25, IDF), RRF over 20+20 candidates. REJECTED as-is: multi-hop 0.86 -> 0.60; 'Eduardo' is rare in the corpus (only in photo alt text), so BM25 overweights it | 0.87 | 0.88 | 0.82 | factual 1.00, name_lookup 0.89, multi_hop 0.60, personal 1.00, language 0.00 |
 
 ### 2026-11-09 · 29a49c3 · Answer quality: model comparison, baseline prompt, dense top-5 (Promptfoo, judge GPT-5 mini)
 

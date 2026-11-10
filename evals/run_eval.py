@@ -67,8 +67,13 @@ def main() -> None:
     if args.record:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
         per_cat = ", ".join(f"{cat} {r:.2f}" for cat, _, r, _ in rows)
-        with open(HERE / "results.md", "a") as f:
-            f.write(f"| {date.today()} | {commit} | {args.record} | {recall:.2f} | {mrr:.2f} | {section:.2f} | {per_cat} |\n")
+        row = f"| {date.today()} | {commit} | {args.record} | {recall:.2f} | {mrr:.2f} | {section:.2f} | {per_cat} |"
+        path = HERE / "results.md"
+        lines = path.read_text().split("\n")
+        # insert after the last row of the retrieval table (the first table in the file), not at the end
+        last = next(i for i in range(len(lines)) if lines[i].startswith("| 20") and not lines[i + 1].startswith("| 20"))
+        lines.insert(last + 1, row)
+        path.write_text("\n".join(lines))
         print(f"\nRecorded in {HERE / 'results.md'}")
 
 

@@ -1,5 +1,6 @@
 """Find the chunks most relevant to a question: dense, or hybrid (dense + BM25 fused with RRF)."""
 
+import re
 from functools import cache
 
 from fastembed import SparseTextEmbedding, TextEmbedding
@@ -9,6 +10,9 @@ from portfolio_rag.config import settings
 from portfolio_rag.ingest import DENSE, SPARSE
 
 CANDIDATES = 20  # each search proposes this many chunks before fusion picks the top k
+# The corpus is all about Eduardo and written in the first person, so his name is rare in it (mostly photo alt text):
+# BM25 rated it the most informative word in every "What did Eduardo..." question. It carries no information here.
+SUBJECT = re.compile(r"\b(Eduardo|Pereira)('s)?\b", re.IGNORECASE)
 
 
 @cache
@@ -34,7 +38,7 @@ def retrieve(question: str, k: int = settings.top_k, mode: str | None = None) ->
     if mode == "dense":
         hits = _client().query_points(settings.collection, query=dense, using=DENSE, limit=k).points
     elif mode == "hybrid":
-        s = next(_sparse().query_embed([question]))
+        s = next(_sparse().query_embed([SUBJECT.sub(" ", question)]))
         hits = _client().query_points(
             settings.collection,
             prefetch=[
