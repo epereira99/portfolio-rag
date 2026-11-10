@@ -10,7 +10,10 @@ def main() -> None:
     question = " ".join(sys.argv[1:]).strip()
     if not question:
         sys.exit('usage: python -m portfolio_rag.ask "your question"')
-    result = answer(question)
+    try:
+        result = answer(question)
+    except ValueError as e:  # rejected by the input guard
+        sys.exit(str(e))
     print(result["text"], "\n")
     cited = {int(n) for n in re.findall(r"\[(\d+)\]", result["text"])}
     for s in result["sources"]:

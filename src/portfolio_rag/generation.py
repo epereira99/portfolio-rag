@@ -1,6 +1,7 @@
 """Build the prompt from retrieved chunks and generate a cited answer."""
 
 from portfolio_rag import llm
+from portfolio_rag.guards import clean_question
 from portfolio_rag.retrieval import retrieve
 
 # Baseline prompt on purpose: the full rules (tone, injection defence, refusals) come in Checkpoint 4,
@@ -28,6 +29,7 @@ def build_prompt(question: str, chunks: list[dict]) -> tuple[list[dict], list[di
 
 
 def answer(question: str) -> dict:
+    question = clean_question(question)  # raises ValueError for empty/too-long input
     messages, sources = build_prompt(question, retrieve(question))
     text, _ = llm.chat(messages)
     return {"text": text, "sources": sources}
