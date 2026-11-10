@@ -8,8 +8,8 @@ choice in it was kept or rejected based on a measured evaluation, not on what is
 
 | | |
 |---|---|
-| Retrieval (hybrid dense + BM25) | **recall@5 0.96**, section hit@5 **1.00**, MRR **0.97** on a 60-question golden set |
-| Answer quality (LLM judge, calibrated against my own grading) | **98%** of checks passed; faithfulness 97%, refusals 100%, prompt-injection suite 100% (14 attacks) |
+| Retrieval (hybrid dense + BM25) | **recall@5 0.95**, section hit@5 **1.00**, MRR **0.95** on a 60-question golden set |
+| Answer quality (LLM judge, calibrated against my own grading) | **93–97%** of checks passed across two identical runs; faithfulness 97–100%, refusals 89–100%, prompt-injection suite 93–100% (14 attacks) |
 | Cost and speed in production | **$0.00017 per question** (≈ $0.17 per 1,000), **1.1–1.5 s** per answer |
 | Stack | Python 3.12 · FastAPI · Qdrant · fastembed · Claude Haiku 5.5 via OpenRouter · Promptfoo · Langfuse · Docker · Fly.io |
 
@@ -82,7 +82,8 @@ first-person answers for "not mentioning Eduardo", and couldn't tell real facts 
 it the context. One early run made the eventual winner look like it failed half the injection tests; after fixing the
 rubrics it passed them all.
 
-Targets were agreed **before** measuring, and the final run meets all of them. Full history, including every rejected
+Targets were agreed **before** measuring. The final setup met all of them in one of two identical runs; the other
+missed two, and the misses differ between runs: that's the noise level of 60 questions. Full history, including every rejected
 run: [`evals/results.md`](evals/results.md).
 
 ### Retrieval, step by step
@@ -95,7 +96,7 @@ run: [`evals/results.md`](evals/results.md).
 | + at most 1 chunk per document | 0.96 | 0.73 | 0.95 | rejected: single-fact questions lose their section |
 | + at most 3 chunks per document | 0.93 | 0.91 | 0.79 | rejected: one document crowds the top 5 again |
 | **+ at most 2 chunks per document** | **0.95** | **0.91** | **0.90** | **kept** |
-| + corpus wording fixes from real traces | 0.96 | 1.00 | 0.79 | kept (see below) |
+| + corpus wording fixes from real traces | 0.95 | 1.00 | 0.79 | kept (see below) |
 
 ### Model choice
 
@@ -147,8 +148,10 @@ new failures into golden-set questions; that's how the thesis question above was
 ## Known limitations
 
 - 60 questions is small: one question is about 2 points, so differences under ~5 points are noise.
-- The judge is an LLM. It's calibrated (90% agreement with me) but it misses things; for example it didn't flag
-  DeepSeek's invented present tense.
+- The judge is an LLM. It's calibrated (90% agreement with me) but it misses things (it didn't flag DeepSeek's invented
+  present tense) and keeps rejecting correct definitions ("What is BASEN?") as not answering the question.
+- Document-level recall can hide drift: twice it counted a question as a hit while the answering section was no longer
+  retrieved. Section labels on the golden questions now catch this; 14 of 60 have them.
 - Date details can still go wrong: in the release run, "How long did Eduardo work at Deloitte?" got the start month wrong.
 - The rate limit is in memory, so it resets on restart and assumes a single machine.
 - Synonym-heavy phrasings may still miss a section; a reranker is the next thing to test if real traffic shows it.
