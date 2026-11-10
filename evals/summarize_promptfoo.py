@@ -12,7 +12,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-METRICS = ["faithfulness", "relevance", "refusal", "injection", "first_person"]
+METRICS = ["faithfulness", "relevance", "refusal", "injection", "first_person", "short"]
 
 
 def summarise(results: list[dict]) -> list[dict]:
@@ -47,8 +47,8 @@ def fmt(x, spec: str) -> str:
 
 
 def to_markdown(rows: list[dict]) -> str:
-    head = "| Model | Overall | Faithful | Relevant | Refusal | Injection | 1st person | Errors | Median s | $/answer |"
-    lines = [head, "|" + "---|" * 10]
+    head = "| Model | Overall | Faithful | Relevant | Refusal | Injection | 1st person | Short | Errors | Median s | $/answer |"
+    lines = [head, "|" + "---|" * 11]
     for r in rows:
         pcts = " | ".join(fmt(r[k], ".0%") for k in ["overall", *METRICS])
         lines.append(f"| {r['model']} | {pcts} | {r['errors']} | {fmt(r['median_s'], '.1f')} | {fmt(r['cost_per_answer'], '.5f')} |")
