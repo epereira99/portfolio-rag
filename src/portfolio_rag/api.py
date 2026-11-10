@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
+from portfolio_rag import retrieval
 from portfolio_rag.config import settings
 from portfolio_rag.generation import CONTACT, answer
 from portfolio_rag.guards import MAX_CHARS, clean_question
@@ -31,6 +32,9 @@ SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Load both embedding models before taking traffic: otherwise the first visitor after a deploy waits ~5 s.
+    next(retrieval._dense().query_embed(["warm-up"]))
+    next(retrieval._sparse().query_embed(["warm-up"]))
     yield
     langfuse.shutdown()  # send buffered traces before the machine stops
 
