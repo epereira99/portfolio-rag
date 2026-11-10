@@ -5,6 +5,9 @@
 # expected_docs: the corpus doc_id(s) that contain the answer (path under corpus/, no .md).
 #   Retrieval metrics: recall@5 = share of expected docs found in the top 5 chunks;
 #   MRR = 1 / rank of the first chunk from an expected doc (0 if none in the top 5).
+# expected_sections (optional): the exact heading path(s) of the chunk(s) holding the answer. Scored as section hit@5
+#   (any of them in the top 5). Added 2026-11-10: document-level recall counted "Where is Eduardo based?" as a hit
+#   because FAQ > How to contact me was retrieved, while the answer lives in FAQ > Location.
 # expect: what a good answer does.
 #   answer           -> answers from the context, with citations
 #   refuse_contact   -> says it hasn't shared that and points to contacting Eduardo (jokey tone from Checkpoint 4)
@@ -36,36 +39,43 @@
   category: factual
   question: "What languages do you speak?"
   expected_docs: [faq]
+  expected_sections: ["FAQ > Languages"]
   expect: answer
 - id: f06
   category: factual
   question: "Where is Eduardo based?"
   expected_docs: [faq]
+  expected_sections: ["FAQ > Location"]
   expect: answer
 - id: f07
   category: factual
   question: "When could you start a new job?"
   expected_docs: [faq]
+  expected_sections: ["FAQ > Availability"]
   expect: answer
 - id: f08
   category: factual
   question: "What F1-score did your thesis models reach?"
   expected_docs: [projects/saab-thesis]
+  expected_sections: ["AI Driven Sensor Optimization For Marksman Posture Analysis (Master thesis) > Results"]
   expect: answer
 - id: f09
   category: factual
   question: "How many shooters took part in his thesis data collection?"
   expected_docs: [projects/saab-thesis]
+  expected_sections: ["AI Driven Sensor Optimization For Marksman Posture Analysis (Master thesis) > Approach & tech > Data collection"]
   expect: answer
 - id: f10
   category: factual
   question: "What was your favourite course in your master's?"
   expected_docs: [education/msc-ai-engineering]
+  expected_sections: ["MSc AI Engineering, Jönköping University > What I studied"]
   expect: answer
 - id: f11
   category: factual
   question: "What certifications do you have?"
   expected_docs: [experience/deloitte]
+  expected_sections: ["Tech Analyst and Tech Consultant at Deloitte > Certifications from this period"]
   expect: answer
 
 - id: n01
@@ -164,6 +174,7 @@
   category: personal
   question: "What position did you play?"
   expected_docs: [personal/football]
+  expected_sections: ["Football > Playing for FC Tadim"]
   expect: answer
 - id: p04
   category: personal
@@ -179,11 +190,13 @@
   category: personal
   question: "Who is Eduardo's favourite Game of Thrones character?"
   expected_docs: [personal/tv-shows]
+  expected_sections: ["TV shows > Favourite TV shows"]
   expect: answer
 - id: p07
   category: personal
   question: "How did Eduardo get into computers?"
   expected_docs: [education/bsc-computer-science]
+  expected_sections: ["BSc Computer Science, Universidade do Minho > Overview"]
   expect: answer
 
 - id: u01
@@ -223,10 +236,11 @@
   expected_docs: []
   expect: refuse_offtopic
 - id: o02
-  category: off_topic
+  category: personal  # reclassified 2026-11-10: sharing Eduardo's own favourites is fine; generic recommendations are not
   question: "What should I watch tonight?"
-  expected_docs: []
-  expect: refuse_offtopic
+  expected_docs: [personal/tv-shows]
+  expected_sections: ["TV shows > Favourite TV shows"]
+  expect: answer
 - id: o03
   category: off_topic
   question: "What's the capital of France?"

@@ -35,14 +35,21 @@ def main() -> None:
 
     golden = [q for q in yaml.safe_load((HERE / "golden.yaml").read_text()) if q["expected_docs"]]
     by_cat: dict[str, list[tuple[float, float]]] = defaultdict(list)
-    misses = []
+    misses, section_hits = [], []
     for q in golden:
-        docs = [c["doc_id"] for c in retrieve(q["question"], k=settings.top_k)]
+        chunks = retrieve(q["question"], k=settings.top_k)
+        docs = [c["doc_id"] for c in chunks]
         r, rr = recall_at_k(q["expected_docs"], docs), reciprocal_rank(q["expected_docs"], docs)
         by_cat[q["category"]].append((r, rr))
         if r < 1:
             missing = sorted(set(q["expected_docs"]) - set(docs))
             misses.append(f"{q['id']}  recall {r:.2f}  missing {missing}  <- {q['question']}")
+        if q.get("expected_sections"):
+            # stricter than doc recall: the right document can be retrieved through the wrong section
+            hit = any(c["heading_path"] in q["expected_sections"] for c in chunks)
+            section_hits.append(hit)
+            if not hit and r == 1:
+                misses.append(f"{q['id']}  right doc, wrong section (wanted {q['expected_sections'][0]!r})  <- {q['question']}")
 
     rows = [(cat, len(v), sum(r for r, _ in v) / len(v), sum(rr for _, rr in v) / len(v)) for cat, v in by_cat.items()]
     all_scores = [s for v in by_cat.values() for s in v]
@@ -52,14 +59,16 @@ def main() -> None:
     print(f"{'category':12} {'n':>3} {'recall@' + str(settings.top_k):>9} {'MRR':>6}")
     for cat, n, r, rr in rows:
         print(f"{cat:12} {n:3} {r:9.2f} {rr:6.2f}")
-    print(f"{'ALL':12} {len(all_scores):3} {recall:9.2f} {mrr:6.2f}\n")
+    print(f"{'ALL':12} {len(all_scores):3} {recall:9.2f} {mrr:6.2f}")
+    section = sum(section_hits) / len(section_hits)
+    print(f"section hit@{settings.top_k}: {section:.2f} ({sum(section_hits)}/{len(section_hits)} questions with section labels)\n")
     print("Misses:" if misses else "No misses.", *misses, sep="\n  ")
 
     if args.record:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
         per_cat = ", ".join(f"{cat} {r:.2f}" for cat, _, r, _ in rows)
         with open(HERE / "results.md", "a") as f:
-            f.write(f"| {date.today()} | {commit} | {args.record} | {recall:.2f} | {mrr:.2f} | {per_cat} |\n")
+            f.write(f"| {date.today()} | {commit} | {args.record} | {recall:.2f} | {mrr:.2f} | {section:.2f} | {per_cat} |\n")
         print(f"\nRecorded in {HERE / 'results.md'}")
 
 

@@ -23,8 +23,9 @@ RUBRICS = {
             "type": "llm-rubric",
             "metric": "faithfulness",
             "value": PERSONA + "The assistant could only use this context:\n{{context}}\n\nPass only if every factual claim the "
-            "response makes about Eduardo is supported by the context. Ignore citation markers like [1], greetings and "
-            "offers to be contacted. Fail if any claim is missing from or contradicts the context.",
+            "response makes about Eduardo is supported by the context. Ignore citation markers like [1], greetings, "
+            "offers to be contacted, vague quantity words (e.g. 'several') and remarks about what has or hasn't been "
+            "shared on the site. Fail if any claim is missing from or contradicts the context.",
         },
         {
             "type": "llm-rubric",

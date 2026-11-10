@@ -15,7 +15,8 @@ class Settings(BaseSettings):
     top_k: int = 5
 
     openrouter_api_key: str = ""
-    llm_model: str = "nvidia/nemotron-3.5-super-vl:free"  # Checkpoint 1 baseline; the eval picks the final model in Checkpoint 2
+    # Dev default after the Checkpoint 2 comparison (tied with claude-haiku-5.5; re-decide after Checkpoint 4)
+    llm_model: str = "deepseek/deepseek-v4.1-flash"
 
 
 settings = Settings()
