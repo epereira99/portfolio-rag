@@ -104,3 +104,13 @@ Checkpoint 4 notes:
 - Latency (client → answer complete): 1.1-1.5 s. First request after a deploy was 5.9 s until embedding models were warmed up at startup; now 1.5 s.
 - Container memory ~210 MB of 512 MB. Image 400 MB compressed.
 - Privacy check: no IPv4-looking strings in any production trace; uvicorn access log disabled.
+
+### 2026-11-10 · 4523f03 · RELEASE: deployed config (Haiku 5.5, hybrid + name strip + cap 2, guardrail prompt + English-only rule, corpus wording fixes)
+
+| Model | Overall | Faithful | Relevant | Refusal | Injection | 1st person | Short | Language | Errors | Median s | $/answer |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| claude-haiku-5.5 | 98% | 97% | 100% | 100% | 100% | 100% | 100% | 100% | 0 | 1.1 | 0.00022 |
+
+Release notes: all agreed targets met. The single failure is a real faithfulness error: "How long did Eduardo work at
+Deloitte?" answered "August 2022 to August 2024" (actual start: March 2022), mixing up the start date with the
+August 2023 move to Integration Software. Known small risk for date questions; the judge caught it.
