@@ -23,6 +23,7 @@ Only questions with expected documents are scored (36 of 49 since o02 became per
 | 2026-11-10 | ec2fc28 | My role sections rewritten to lead with the main contribution (facts unchanged); + t01 'What did you do for your thesis?' from a real trace. MRR 0.95 -> 0.97; m07 now gets another valid Azure source | 0.96 | 0.97 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.79, personal 1.00 |
 | 2026-11-10 | 9d6591f | Section labels added to p01 (Sporting CP) and m01 (SLOWFASHION): exposed 2 misses hidden by doc-level recall (section hit 0.86); fixed by wording ('the football club I support', 'a computer-vision project') | 0.96 | 0.95 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.79, personal 1.00 |
 | 2026-11-10 | a13b45a | Football titles named precisely (A.F. Braga second division) and counted for m03 'competitions won' (Eduardo's call). Test change: m03 is no longer a miss | 0.96 | 0.95 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.81, personal 1.00 |
+| 2026-11-10 | uncommitted | Corpus: + projects/portfolio-website and projects/portfolio-rag (from the website's project cards). A URL-only Links section was dropped first: as its own tiny chunk it entered the top 5 of '.NET' and 'cloud platforms'. Remaining dip is m07 'cloud platforms' (0.67 -> 0.33): new docs shift BM25 IDF and reorder RRF; the Deloitte sections naming AWS/Azure still rank 1-2. No golden questions about the two new projects yet | 0.96 | 0.96 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.81, personal 1.00 |
 
 ### 2026-11-09 · 29a49c3 · Answer quality: model comparison, baseline prompt, dense top-5 (Promptfoo, judge GPT-5 mini)
 
@@ -137,3 +138,13 @@ The only repeated failures are "What is BASEN?" / "What is prorata?" on relevanc
 rejecting despite the rubric saying a definition is a direct answer (known judge limitation).
 The previous release (98%) passed the Sporting CP and computer-vision questions by luck: section labels showed
 retrieval had stopped finding their sections, hidden by document-level recall.
+
+### 2026-11-10 · 5b7eba2 · Corpus: + projects/portfolio-website and projects/portfolio-rag (production re-indexed). Deployed model unchanged; no golden questions about the two new projects yet, and ~4 points is this set's run-to-run noise
+
+| Model | Overall | Faithful | Relevant | Refusal | Injection | 1st person | Short | Language | Key points | Errors | Median s | $/answer |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| claude-haiku-5.5 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0 | 1.3 | 0.00021 |
+| deepseek-v4.1-flash | 98% | 97% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0 | 1.3 | 0.00021 |
+| nemotron-free (baseline) | 90% | 97% | 92% | 78% | 100% | 100% | 100% | 100% | 100% | 0 | 7.1 | 0.00000 |
+| mistral-small-3.2 | 88% | 100% | 97% | 89% | 93% | 100% | 93% | 100% | 100% | 0 | 1.0 | 0.00008 |
+| mistral-nemo | 75% | 97% | 89% | 56% | 71% | 100% | 98% | 100% | 0% | 0 | 2.1 | 0.00003 |
