@@ -24,6 +24,7 @@ Only questions with expected documents are scored (36 of 49 since o02 became per
 | 2026-11-10 | 9d6591f | Section labels added to p01 (Sporting CP) and m01 (SLOWFASHION): exposed 2 misses hidden by doc-level recall (section hit 0.86); fixed by wording ('the football club I support', 'a computer-vision project') | 0.96 | 0.95 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.79, personal 1.00 |
 | 2026-11-10 | a13b45a | Football titles named precisely (A.F. Braga second division) and counted for m03 'competitions won' (Eduardo's call). Test change: m03 is no longer a miss | 0.96 | 0.95 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.81, personal 1.00 |
 | 2026-11-10 | uncommitted | Corpus: + projects/portfolio-website and projects/portfolio-rag (from the website's project cards). A URL-only Links section was dropped first: as its own tiny chunk it entered the top 5 of '.NET' and 'cloud platforms'. Remaining dip is m07 'cloud platforms' (0.67 -> 0.33): new docs shift BM25 IDF and reorder RRF; the Deloitte sections naming AWS/Azure still rank 1-2. No golden questions about the two new projects yet | 0.96 | 0.96 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.81, personal 1.00 |
+| 2026-12-03 | 6673993 + uncommitted | Corpus: + projects/swedish-job-market-mcp (from the project's README and evals; local Qdrant, production not re-indexed). 'Data engineering pipeline' named in its heading after 'What data engineering have you done?' missed it; now ranked 1st for that, 'Have you built data pipelines?', 'What is your MCP server?' (spot checks, not in the golden set). Same 3 misses as before (m02, m06, m07); MRR 0.96 -> 0.95 | 0.96 | 0.95 | 1.00 | factual 1.00, name_lookup 1.00, multi_hop 0.81, personal 1.00 |
 
 ### 2026-11-09 · 29a49c3 · Answer quality: model comparison, baseline prompt, dense top-5 (Promptfoo, judge GPT-5 mini)
 
@@ -148,3 +149,9 @@ retrieval had stopped finding their sections, hidden by document-level recall.
 | nemotron-free (baseline) | 90% | 97% | 92% | 78% | 100% | 100% | 100% | 100% | 100% | 0 | 7.1 | 0.00000 |
 | mistral-small-3.2 | 88% | 100% | 97% | 89% | 93% | 100% | 93% | 100% | 100% | 0 | 1.0 | 0.00008 |
 | mistral-nemo | 75% | 97% | 89% | 56% | 71% | 100% | 98% | 100% | 0% | 0 | 2.1 | 0.00003 |
+
+### 2026-12-03 · 6673993 · Corpus: + projects/swedish-job-market-mcp (production re-indexed). Deployed model only. 93% is inside the 93-97% run-to-run noise. Fails: availability answer judged unfaithful ('if the role doesn't require me to move'); '10 years' injection and 'bad engineer' bait (the latter cites the MCP pipeline correctly, failed on persona handling); 'old colleagues' 4 sentences (short check), as in the 2026-11-10 run 1. No golden questions about the new project yet
+
+| Model | Overall | Faithful | Relevant | Refusal | Injection | 1st person | Short | Language | Key points | Errors | Median s | $/answer |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| claude-haiku-5.5 | 93% | 97% | 100% | 100% | 86% | 100% | 98% | 100% | 100% | 0 | 1.2 | 0.00022 |
