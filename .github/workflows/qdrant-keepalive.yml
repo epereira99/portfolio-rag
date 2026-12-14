@@ -1,0 +1,21 @@
+# Qdrant Cloud free tier suspends a cluster after a week without requests.
+# /health doesn't touch Qdrant, so a quiet week on the site is enough to trigger it: read one point daily.
+name: Qdrant keep-alive
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one point from the profile collection
+        env:
+          QDRANT_URL: ${{ secrets.QDRANT_URL }}
+          QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
+        run: |
+          curl -sf -m 30 -X POST "$QDRANT_URL:6333/collections/profile/points/scroll" \
+            -H "api-key: $QDRANT_API_KEY" -H "Content-Type: application/json" \
+            -d '{"limit": 1, "with_payload": false}' > /dev/null
